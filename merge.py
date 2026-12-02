@@ -8,7 +8,7 @@ from collections import Counter
 import requests
 
 # Las URLs vienen de secrets de GitHub (variables de entorno), nunca del codigo.
-URL = os.environ.get("LISTA_URL", "").strip()              # Dropbox (secret)
+URL = os.environ.get("LISTA_URL", "").strip()                # Dropbox (secret)
 PLANTILLA_URL = os.environ.get("PLANTILLA_URL", "").strip()  # Pastebin (secret)
 URL_ALTERNATIVA = os.environ.get("LISTA_ALT_URL", "").strip()
 EPG_URL = os.environ.get("EPG_URL", "").strip()
@@ -19,6 +19,10 @@ GRUPOS_PRIORITARIOS = {
     "movistar deportes fairplay",
 }
 PREFIJO_GRUPO_PRIORITARIO = "00 ⭐ "
+
+# True: el canal de Dropbox tambien debe coincidir en categoria con el pastebin
+# False: coincide solo por nombre
+MATCH_GRUPO = True
 
 
 # ---------- utilidades ----------
@@ -38,20 +42,14 @@ def nombre_canal(extinf):
     return extinf.rsplit(",", 1)[-1].strip() if "," in extinf else ""
 
 
-def claves(extinf):
-    """Claves de comparacion de un canal: tvg-id y nombre."""
-    ks = set()
-    tvg_id = atributo(extinf, "tvg-id")
-    if tvg_id:
-        ks.add("id:" + normalizar(tvg_id))
-    nombre = nombre_canal(extinf)
-    if nombre:
-        ks.add("n:" + normalizar(nombre))
-    return ks
-
-
 def obtener_grupo(extinf):
     return atributo(extinf, "group-title")
+
+
+def norm_grupo(grupo):
+    if not grupo:
+        return None
+    return normalizar(grupo.replace(PREFIJO_GRUPO_PRIORITARIO, "")) or None
 
 
 def poner_prefijo(extinf, grupo):
@@ -100,7 +98,7 @@ def descargar_lineas(url, etiqueta="lista"):
 # ---------- plantilla (pastebin) ----------
 
 def leer_plantilla(lineas):
-    """Devuelve [(claves, grupo_o_None, nombre)] en el orden de la plantilla."""
+    """Devuelve [(nombre_norm, grupo_norm_o_None, nombre)] en el orden de la plantilla."""
     entradas = []
     hay_extinf = any(l.strip().startswith("#EXTINF") for l in lineas)
 
@@ -110,12 +108,15 @@ def leer_plantilla(lineas):
             continue
         if hay_extinf:
             if linea.startswith("#EXTINF"):
-                entradas.append((claves(linea), obtener_grupo(linea), nombre_canal(linea)))
+                nombre = nombre_canal(linea)
+                entradas.append(
+                    (normalizar(nombre), norm_grupo(obtener_grupo(linea)), nombre)
+                )
         else:
             # Lista de nombres plana
             if linea.startswith("#") or linea.lower().startswith("http"):
                 continue
-            entradas.append(({"n:" + normalizar(linea)}, None, linea))
+            entradas.append((normalizar(linea), None, linea))
     return entradas
 
 
@@ -140,32 +141,34 @@ def leer_bloques(lineas):
 def procesar(lineas_lista, entradas_plantilla):
     bloques = leer_bloques(lineas_lista)
 
-    # indice: clave -> posiciones de bloques
+    # indice: nombre normalizado -> posiciones de bloques
     indice = {}
     for i, (extinf, _) in enumerate(bloques):
-        for k in claves(extinf):
-            indice.setdefault(k, []).append(i)
+        indice.setdefault(normalizar(nombre_canal(extinf)), []).append(i)
 
     contador = Counter()
     prioritarios, normales = [], []
     usados = set()
     sin_coincidencia = []
 
-    for ks, grupo_plantilla, nombre in entradas_plantilla:
+    for nombre_n, grupo_n, nombre in entradas_plantilla:
         posiciones = []
-        for k in ks:
-            for i in indice.get(k, []):
-                if i not in usados and i not in posiciones:
-                    posiciones.append(i)
+        if nombre_n:
+            for i in indice.get(nombre_n, []):
+                if i in usados:
+                    continue
+                if MATCH_GRUPO and grupo_n:
+                    if norm_grupo(obtener_grupo(bloques[i][0])) != grupo_n:
+                        continue
+                posiciones.append(i)
+
         if not posiciones:
             sin_coincidencia.append(nombre)
             continue
 
-        for i in sorted(posiciones):
+        for i in posiciones:
             usados.add(i)
             extinf, resto = bloques[i]
-            if grupo_plantilla:
-                extinf = forzar_grupo(extinf, grupo_plantilla)
             grupo = obtener_grupo(extinf) or "Sin grupo"
 
             if grupo.casefold() in GRUPOS_PRIORITARIOS:
