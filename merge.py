@@ -1,12 +1,15 @@
 import hashlib
+import os
 import re
+import sys
 from collections import Counter
 
 import requests
 
-URL = "https://pastebin.com/raw/hV2z2e9g"
-URL_ALTERNATIVA = "https://raw.githubusercontent.com/carmenchica3636/listas-iptv/main/lista_movistar.m3u"
-EPG_URL = "http://143.47.50.252:5000/getEPG"
+# Las URLs vienen de secrets de GitHub (variables de entorno), nunca del codigo.
+URL = os.environ.get("LISTA_URL", "").strip()
+URL_ALTERNATIVA = os.environ.get("LISTA_ALT_URL", "").strip()
+EPG_URL = os.environ.get("EPG_URL", "").strip()
 
 GRUPO_ALTERNATIVA = "Movistar Alternativa"
 
@@ -61,7 +64,8 @@ def forzar_grupo(extinf, grupo):
 
 
 def descargar_lineas(url):
-    print("Descargando: " + url)
+    # No se imprime la URL
+    print("Descargando lista...")
     respuesta = requests.get(url, timeout=30)
     respuesta.raise_for_status()
     texto = respuesta.text
@@ -128,18 +132,34 @@ def procesar_alternativa(lineas, grupo_destino):
 
 
 def main():
-    lineas = descargar_lineas(URL)
+    if not URL:
+        sys.exit("Falta configuracion (LISTA_URL)")
+
+    try:
+        lineas = descargar_lineas(URL)
+    except requests.RequestException as e:
+        # Solo el tipo de error: el mensaje de requests contiene la URL
+        sys.exit("Error descargando la lista principal: " + type(e).__name__)
+
     prioritarios, normales, contador = procesar(lineas)
 
     alternativos = []
-    try:
-        lineas_alt = descargar_lineas(URL_ALTERNATIVA)
-        alternativos, total_alt = procesar_alternativa(lineas_alt, GRUPO_ALTERNATIVA)
-        contador[GRUPO_ALTERNATIVA] += total_alt
-    except requests.RequestException as e:
-        print("AVISO: no se pudo descargar la lista alternativa: " + str(e))
+    if URL_ALTERNATIVA:
+        try:
+            lineas_alt = descargar_lineas(URL_ALTERNATIVA)
+            alternativos, total_alt = procesar_alternativa(lineas_alt, GRUPO_ALTERNATIVA)
+            contador[GRUPO_ALTERNATIVA] += total_alt
+        except requests.RequestException as e:
+            print("AVISO: no se pudo descargar la lista alternativa: " + type(e).__name__)
+    else:
+        print("AVISO: LISTA_ALT_URL no configurada, se omite la lista alternativa")
 
-    cabecera = '#EXTM3U url-tvg="' + EPG_URL + '"'
+    cabecera = "#EXTM3U"
+    if EPG_URL:
+        cabecera += ' url-tvg="' + EPG_URL + '"'
+    else:
+        print("AVISO: EPG_URL no configurada, la lista se genera sin EPG")
+
     contenido = "\n".join([cabecera] + prioritarios + normales + alternativos) + "\n"
     md5 = hashlib.md5(contenido.encode("utf-8")).hexdigest()
 
