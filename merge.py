@@ -242,5 +242,52 @@ def main():
         sys.exit("La lista principal no parece una M3U (¿Dropbox devuelve HTML? prueba dl=1)")
 
     # Diagnostico: categorias que existen en la lista (solo nombres)
-    grupos_dropbox = Counter()
-    for extinf, _ in leer_bloques(lineas):
+    grupos_dropbox = Counter(
+        obtener_grupo(e) or "(sin grupo)" for e, _ in leer_bloques(lineas)
+    )
+    print("Categorias en la lista principal:")
+    for g, n in sorted(grupos_dropbox.items()):
+        print("  - " + g + ": " + str(n))
+
+    prioritarios, normales, contador, descartados = procesar(lineas)
+
+    # Para ajustar nombres: canales de las 4 categorias que NO han entrado (solo nombres)
+    if descartados:
+        print("Canales de las 4 categorias NO incluidos: " + str(len(descartados)))
+        for d in descartados[:100]:
+            print("  - " + d)
+
+    alternativos = []
+    if URL_ALTERNATIVA:
+        try:
+            lineas_alt = descargar_lineas(URL_ALTERNATIVA, "lista alternativa")
+            alternativos, total_alt = procesar_alternativa(lineas_alt, GRUPO_ALTERNATIVA)
+            contador[GRUPO_ALTERNATIVA] += total_alt
+        except requests.RequestException as e:
+            print("AVISO: no se pudo descargar la lista alternativa: " + type(e).__name__)
+    else:
+        print("AVISO: LISTA_ALT_URL no configurada, se omite la lista alternativa")
+
+    cabecera = "#EXTM3U"
+    if EPG_URL:
+        cabecera += ' url-tvg="' + EPG_URL + '"'
+    else:
+        print("AVISO: EPG_URL no configurada, la lista se genera sin EPG")
+
+    contenido = "\n".join([cabecera] + prioritarios + normales + alternativos) + "\n"
+    md5 = hashlib.md5(contenido.encode("utf-8")).hexdigest()
+
+    with open("lista.m3u", "w", encoding="utf-8") as f:
+        f.write(contenido)
+
+    print()
+    print("=" * 60)
+    for categoria, total in sorted(contador.items()):
+        print(categoria + ": " + str(total))
+    print("Canales procesados: " + str(sum(contador.values())))
+    print("MD5: " + md5)
+    print("lista.m3u creada correctamente")
+    print("=" * 60)
+
+
+main()
