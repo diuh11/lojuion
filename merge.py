@@ -8,29 +8,101 @@ from collections import Counter
 import requests
 
 # Las URLs vienen de secrets de GitHub (variables de entorno), nunca del codigo.
-URL = os.environ.get("LISTA_URL", "").strip()                # Dropbox (secret)
-PLANTILLA_URL = os.environ.get("PLANTILLA_URL", "").strip()  # Pastebin (secret)
+URL = os.environ.get("LISTA_URL", "").strip()  # Dropbox (secret)
 URL_ALTERNATIVA = os.environ.get("LISTA_ALT_URL", "").strip()
 EPG_URL = os.environ.get("EPG_URL", "").strip()
 
 GRUPO_ALTERNATIVA = "Movistar Alternativa"
+
+# Solo se cogen canales de estas 4 categorias
+CATEGORIAS = {
+    "movistar deportes fairplay",
+    "movistar deportes playready",
+    "dazn",
+    "dazn hls",
+}
 
 GRUPOS_PRIORITARIOS = {
     "movistar deportes fairplay",
 }
 PREFIJO_GRUPO_PRIORITARIO = "00 ⭐ "
 
-# True: el canal de Dropbox tambien debe coincidir en categoria con el pastebin
-# False: coincide solo por nombre
-MATCH_GRUPO = True
+# Solo se cogen los canales cuyo nombre este en esta lista
+CANALES_DEPORTES = [
+    "Movistar Plus",
+    "M+ Vamos",
+    "M+ Vamos 2",
+    "M+ Vamos 3",
+    "Primera Federación",
+    "M+ LaLiga",
+    "M+ LaLiga 2",
+    "M+ LaLiga 3",
+    "M+ LaLiga 4",
+    "LaLiga TV Hypermotion",
+    "LaLiga TV Hypermotion 2",
+    "LaLiga TV Hypermotion 3",
+    "M+ Liga de Campeones",
+    "M+ Liga de Campeones 2",
+    "M+ Liga de Campeones 3",
+    "M+ Liga de Campeones 4",
+    "M+ Liga de Campeones 5",
+    "M+ Deportes",
+    "M+ Deportes 2",
+    "M+ Deportes 3",
+    "M+ Deportes 4",
+    "M+ Deportes 5",
+    "M+ Deportes 6",
+    "M+ Deportes 7",
+    "M+ Deportes 8",
+    "M+ Baloncesto",
+    "M+ Baloncesto 2",
+    "M+ Baloncesto 3",
+    "M+ Golf",
+    "M+ Golf 2",
+    "GOL",
+    "Teledeporte",
+    "Real Madrid TV",
+    "DAZN",
+    "DAZN 1",
+    "DAZN 2",
+    "DAZN 3",
+    "DAZN 4",
+    "DAZN LaLiga",
+    "DAZN LaLiga 2",
+    "DAZN LaLiga 4",
+    "DAZN F1",
+    "DAZN MotoGP",
+    "DAZN Baloncesto",
+    "DAZN Baloncesto 2",
+    "DAZN Baloncesto 3",
+    "DAZN Fast",
+    "DAZN Combat",
+    "LaLiga TV Bar",
+    "Hypermotion (DAZN)",
+    "1 Federación",
+    "NFL Network",
+    "Rally TV",
+    "Red Bull TV",
+    "Eurosport",
+    "Eurosport 1",
+    "Eurosport 2",
+]
 
 
 # ---------- utilidades ----------
 
-def normalizar(texto):
-    texto = unicodedata.normalize("NFKD", texto)
-    texto = "".join(c for c in texto if not unicodedata.combining(c))
-    return re.sub(r"[^a-z0-9]", "", texto.casefold())
+def normalizar_canal(nombre):
+    """Compara nombres ignorando mayusculas, tildes, simbolos, calidad (HD, FHD...)
+    y tratando 'Movistar' igual que 'M+'."""
+    n = nombre.casefold()
+    n = re.sub(r"\b(fhd|uhd|hd|sd|4k|1080p?|720p?)\b", " ", n)
+    n = n.replace("movistar", "m")
+    n = unicodedata.normalize("NFKD", n)
+    n = "".join(c for c in n if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9]", "", n)
+
+
+NOMBRES_PERMITIDOS = {normalizar_canal(n) for n in CANALES_DEPORTES}
 
 
 def atributo(extinf, nombre):
@@ -44,12 +116,6 @@ def nombre_canal(extinf):
 
 def obtener_grupo(extinf):
     return atributo(extinf, "group-title")
-
-
-def norm_grupo(grupo):
-    if not grupo:
-        return None
-    return normalizar(grupo.replace(PREFIJO_GRUPO_PRIORITARIO, "")) or None
 
 
 def poner_prefijo(extinf, grupo):
@@ -95,31 +161,6 @@ def descargar_lineas(url, etiqueta="lista"):
     return lineas
 
 
-# ---------- plantilla (pastebin) ----------
-
-def leer_plantilla(lineas):
-    """Devuelve [(nombre_norm, grupo_norm_o_None, nombre)] en el orden de la plantilla."""
-    entradas = []
-    hay_extinf = any(l.strip().startswith("#EXTINF") for l in lineas)
-
-    for linea in lineas:
-        linea = linea.strip()
-        if not linea:
-            continue
-        if hay_extinf:
-            if linea.startswith("#EXTINF"):
-                nombre = nombre_canal(linea)
-                entradas.append(
-                    (normalizar(nombre), norm_grupo(obtener_grupo(linea)), nombre)
-                )
-        else:
-            # Lista de nombres plana
-            if linea.startswith("#") or linea.lower().startswith("http"):
-                continue
-            entradas.append((normalizar(linea), None, linea))
-    return entradas
-
-
 # ---------- lista principal (dropbox) ----------
 
 def leer_bloques(lineas):
@@ -138,50 +179,32 @@ def leer_bloques(lineas):
     return bloques
 
 
-def procesar(lineas_lista, entradas_plantilla):
-    bloques = leer_bloques(lineas_lista)
-
-    # indice: nombre normalizado -> posiciones de bloques
-    indice = {}
-    for i, (extinf, _) in enumerate(bloques):
-        indice.setdefault(normalizar(nombre_canal(extinf)), []).append(i)
-
+def procesar(lineas):
     contador = Counter()
     prioritarios, normales = [], []
-    usados = set()
-    sin_coincidencia = []
+    descartados = []  # canales de las 4 categorias que no estan en la lista de deportes
 
-    for nombre_n, grupo_n, nombre in entradas_plantilla:
-        posiciones = []
-        if nombre_n:
-            for i in indice.get(nombre_n, []):
-                if i in usados:
-                    continue
-                if MATCH_GRUPO and grupo_n:
-                    if norm_grupo(obtener_grupo(bloques[i][0])) != grupo_n:
-                        continue
-                posiciones.append(i)
-
-        if not posiciones:
-            sin_coincidencia.append(nombre)
+    for extinf, resto in leer_bloques(lineas):
+        grupo = obtener_grupo(extinf)
+        if grupo is None or grupo.casefold() not in CATEGORIAS:
             continue
 
-        for i in posiciones:
-            usados.add(i)
-            extinf, resto = bloques[i]
-            grupo = obtener_grupo(extinf) or "Sin grupo"
+        nombre = nombre_canal(extinf)
+        if normalizar_canal(nombre) not in NOMBRES_PERMITIDOS:
+            descartados.append(grupo + " / " + nombre)
+            continue
 
-            if grupo.casefold() in GRUPOS_PRIORITARIOS:
-                extinf = poner_prefijo(extinf, grupo)
-                destino = prioritarios
-            else:
-                destino = normales
+        if grupo.casefold() in GRUPOS_PRIORITARIOS:
+            extinf = poner_prefijo(extinf, grupo)
+            destino = prioritarios
+        else:
+            destino = normales
 
-            contador[obtener_grupo(extinf) or "Sin grupo"] += 1
-            destino.append(extinf)
-            destino.extend(resto)
+        contador[obtener_grupo(extinf)] += 1
+        destino.append(extinf)
+        destino.extend(resto)
 
-    return prioritarios, normales, contador, sin_coincidencia
+    return prioritarios, normales, contador, descartados
 
 
 def procesar_alternativa(lineas, grupo_destino):
@@ -208,8 +231,6 @@ def procesar_alternativa(lineas, grupo_destino):
 def main():
     if not URL:
         sys.exit("Falta configuracion (LISTA_URL)")
-    if not PLANTILLA_URL:
-        sys.exit("Falta configuracion (PLANTILLA_URL)")
 
     try:
         lineas = descargar_lineas(URL, "lista principal")
@@ -220,22 +241,13 @@ def main():
     if not any(l.strip().startswith("#EXTINF") for l in lineas):
         sys.exit("La lista principal no parece una M3U (¿Dropbox devuelve HTML? prueba dl=1)")
 
-    try:
-        lineas_plantilla = descargar_lineas(PLANTILLA_URL, "plantilla")
-    except requests.RequestException as e:
-        sys.exit("Error descargando la plantilla: " + type(e).__name__)
+    prioritarios, normales, contador, descartados = procesar(lineas)
 
-    entradas = leer_plantilla(lineas_plantilla)
-    print("Entradas en la plantilla: " + str(len(entradas)))
-    if not entradas:
-        sys.exit("La plantilla esta vacia o no se pudo interpretar")
-
-    prioritarios, normales, contador, sin_coincidencia = procesar(lineas, entradas)
-
-    if sin_coincidencia:
-        print("AVISO: " + str(len(sin_coincidencia)) + " entradas de la plantilla sin coincidencia:")
-        for n in sin_coincidencia[:30]:
-            print("  - " + n)
+    # Para ajustar nombres: canales de las 4 categorias que NO han entrado (solo nombres)
+    if descartados:
+        print("Canales de las 4 categorias NO incluidos: " + str(len(descartados)))
+        for d in descartados[:100]:
+            print("  - " + d)
 
     alternativos = []
     if URL_ALTERNATIVA:
