@@ -5,6 +5,13 @@ on:
     - cron: "0 */1 * * *"
   workflow_dispatch:
 
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -31,4 +38,8 @@ jobs:
           git config user.email github-actions@github.com
           git add .
           git commit -m "Actualizacion automatica" || exit 0
-          git push
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push && exit 0
+            sleep 5
+          done
+          exit 1
