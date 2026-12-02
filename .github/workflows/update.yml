@@ -21,6 +21,7 @@ jobs:
       - run: python merge.py
         env:
           LISTA_URL: ${{ secrets.LISTA_URL }}
+          PLANTILLA_URL: ${{ secrets.PLANTILLA_URL }}
           LISTA_ALT_URL: ${{ secrets.LISTA_ALT_URL }}
           EPG_URL: ${{ secrets.EPG_URL }}
 
