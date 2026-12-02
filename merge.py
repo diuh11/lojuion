@@ -5,7 +5,10 @@ from collections import Counter
 import requests
 
 URL = "https://pastebin.com/raw/hV2z2e9g"
+URL_ALTERNATIVA = "https://raw.githubusercontent.com/carmenchica3636/listas-iptv/main/lista_movistar.m3u"
 EPG_URL = "http://143.47.50.252:5000/getEPG"
+
+GRUPO_ALTERNATIVA = "Movistar Alternativa"
 
 CATEGORIAS = {
     "movistar deportes fairplay",
@@ -32,6 +35,25 @@ def poner_prefijo(extinf, grupo):
     return re.sub(
         r'group-title="[^"]*"',
         lambda m: 'group-title="' + nuevo + '"',
+        extinf,
+        count=1,
+        flags=re.IGNORECASE,
+    )
+
+
+def forzar_grupo(extinf, grupo):
+    """Cambia el group-title del canal; si no tiene, lo añade."""
+    if re.search(r'group-title="[^"]*"', extinf, re.IGNORECASE):
+        return re.sub(
+            r'group-title="[^"]*"',
+            lambda m: 'group-title="' + grupo + '"',
+            extinf,
+            count=1,
+            flags=re.IGNORECASE,
+        )
+    return re.sub(
+        r"^(#EXTINF:\S+)",
+        lambda m: m.group(1) + ' group-title="' + grupo + '"',
         extinf,
         count=1,
         flags=re.IGNORECASE,
@@ -84,12 +106,41 @@ def procesar(lineas):
     return prioritarios, normales, contador
 
 
+def procesar_alternativa(lineas, grupo_destino):
+    """Todos los canales de la lista van al grupo indicado."""
+    canales = []
+    total = 0
+
+    for linea in lineas:
+        linea = linea.strip()
+        if not linea:
+            continue
+        if linea.startswith("#EXTGRP"):
+            continue
+
+        if linea.startswith("#EXTINF"):
+            linea = forzar_grupo(linea, grupo_destino)
+            total += 1
+
+        canales.append(linea)
+
+    return canales, total
+
+
 def main():
     lineas = descargar_lineas(URL)
     prioritarios, normales, contador = procesar(lineas)
 
+    alternativos = []
+    try:
+        lineas_alt = descargar_lineas(URL_ALTERNATIVA)
+        alternativos, total_alt = procesar_alternativa(lineas_alt, GRUPO_ALTERNATIVA)
+        contador[GRUPO_ALTERNATIVA] += total_alt
+    except requests.RequestException as e:
+        print("AVISO: no se pudo descargar la lista alternativa: " + str(e))
+
     cabecera = '#EXTM3U url-tvg="' + EPG_URL + '"'
-    contenido = "\n".join([cabecera] + prioritarios + normales) + "\n"
+    contenido = "\n".join([cabecera] + prioritarios + normales + alternativos) + "\n"
     md5 = hashlib.md5(contenido.encode("utf-8")).hexdigest()
 
     with open("lista.m3u", "w", encoding="utf-8") as f:
