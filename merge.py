@@ -2,23 +2,18 @@ import hashlib
 import os
 import re
 import sys
+import unicodedata
 from collections import Counter
 
 import requests
 
 # Las URLs vienen de secrets de GitHub (variables de entorno), nunca del codigo.
-URL = os.environ.get("LISTA_URL", "").strip()
+URL = os.environ.get("LISTA_URL", "").strip()              # Dropbox (secret)
+PLANTILLA_URL = os.environ.get("PLANTILLA_URL", "").strip()  # Pastebin (secret)
 URL_ALTERNATIVA = os.environ.get("LISTA_ALT_URL", "").strip()
 EPG_URL = os.environ.get("EPG_URL", "").strip()
 
 GRUPO_ALTERNATIVA = "Movistar Alternativa"
-
-CATEGORIAS = {
-    "movistar deportes fairplay",
-    "dazn hls",
-    "movistar deportes playready",
-    "dazn",
-}
 
 GRUPOS_PRIORITARIOS = {
     "movistar deportes fairplay",
@@ -26,11 +21,37 @@ GRUPOS_PRIORITARIOS = {
 PREFIJO_GRUPO_PRIORITARIO = "00 ⭐ "
 
 
+# ---------- utilidades ----------
+
+def normalizar(texto):
+    texto = unicodedata.normalize("NFKD", texto)
+    texto = "".join(c for c in texto if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9]", "", texto.casefold())
+
+
+def atributo(extinf, nombre):
+    m = re.search(nombre + r'="([^"]*)"', extinf, re.IGNORECASE)
+    return m.group(1).strip() if m else None
+
+
+def nombre_canal(extinf):
+    return extinf.rsplit(",", 1)[-1].strip() if "," in extinf else ""
+
+
+def claves(extinf):
+    """Claves de comparacion de un canal: tvg-id y nombre."""
+    ks = set()
+    tvg_id = atributo(extinf, "tvg-id")
+    if tvg_id:
+        ks.add("id:" + normalizar(tvg_id))
+    nombre = nombre_canal(extinf)
+    if nombre:
+        ks.add("n:" + normalizar(nombre))
+    return ks
+
+
 def obtener_grupo(extinf):
-    m = re.search(r'group-title="([^"]*)"', extinf, re.IGNORECASE)
-    if m:
-        return m.group(1).strip()
-    return None
+    return atributo(extinf, "group-title")
 
 
 def poner_prefijo(extinf, grupo):
@@ -63,9 +84,9 @@ def forzar_grupo(extinf, grupo):
     )
 
 
-def descargar_lineas(url):
+def descargar_lineas(url, etiqueta="lista"):
     # No se imprime la URL
-    print("Descargando lista...")
+    print("Descargando " + etiqueta + "...")
     respuesta = requests.get(url, timeout=30)
     respuesta.raise_for_status()
     texto = respuesta.text
@@ -76,38 +97,88 @@ def descargar_lineas(url):
     return lineas
 
 
-def procesar(lineas):
-    contador = Counter()
-    prioritarios = []
-    normales = []
-    destino = normales
-    omitir = True
+# ---------- plantilla (pastebin) ----------
+
+def leer_plantilla(lineas):
+    """Devuelve [(claves, grupo_o_None, nombre)] en el orden de la plantilla."""
+    entradas = []
+    hay_extinf = any(l.strip().startswith("#EXTINF") for l in lineas)
 
     for linea in lineas:
         linea = linea.strip()
         if not linea:
             continue
-        if linea.startswith("#EXTGRP"):
+        if hay_extinf:
+            if linea.startswith("#EXTINF"):
+                entradas.append((claves(linea), obtener_grupo(linea), nombre_canal(linea)))
+        else:
+            # Lista de nombres plana
+            if linea.startswith("#") or linea.lower().startswith("http"):
+                continue
+            entradas.append(({"n:" + normalizar(linea)}, None, linea))
+    return entradas
+
+
+# ---------- lista principal (dropbox) ----------
+
+def leer_bloques(lineas):
+    """Agrupa cada #EXTINF con sus lineas siguientes (opciones, URL...)."""
+    bloques = []
+    actual = None
+    for linea in lineas:
+        linea = linea.strip()
+        if not linea or linea.startswith("#EXTGRP"):
+            continue
+        if linea.startswith("#EXTINF"):
+            actual = [linea, []]
+            bloques.append(actual)
+        elif actual is not None:
+            actual[1].append(linea)
+    return bloques
+
+
+def procesar(lineas_lista, entradas_plantilla):
+    bloques = leer_bloques(lineas_lista)
+
+    # indice: clave -> posiciones de bloques
+    indice = {}
+    for i, (extinf, _) in enumerate(bloques):
+        for k in claves(extinf):
+            indice.setdefault(k, []).append(i)
+
+    contador = Counter()
+    prioritarios, normales = [], []
+    usados = set()
+    sin_coincidencia = []
+
+    for ks, grupo_plantilla, nombre in entradas_plantilla:
+        posiciones = []
+        for k in ks:
+            for i in indice.get(k, []):
+                if i not in usados and i not in posiciones:
+                    posiciones.append(i)
+        if not posiciones:
+            sin_coincidencia.append(nombre)
             continue
 
-        if linea.startswith("#EXTINF"):
-            grupo = obtener_grupo(linea)
-            if grupo is None or grupo.casefold() not in CATEGORIAS:
-                omitir = True
-                continue
+        for i in sorted(posiciones):
+            usados.add(i)
+            extinf, resto = bloques[i]
+            if grupo_plantilla:
+                extinf = forzar_grupo(extinf, grupo_plantilla)
+            grupo = obtener_grupo(extinf) or "Sin grupo"
 
-            omitir = False
             if grupo.casefold() in GRUPOS_PRIORITARIOS:
-                linea = poner_prefijo(linea, grupo)
+                extinf = poner_prefijo(extinf, grupo)
                 destino = prioritarios
             else:
                 destino = normales
-            contador[obtener_grupo(linea)] += 1
 
-        if not omitir:
-            destino.append(linea)
+            contador[obtener_grupo(extinf) or "Sin grupo"] += 1
+            destino.append(extinf)
+            destino.extend(resto)
 
-    return prioritarios, normales, contador
+    return prioritarios, normales, contador, sin_coincidencia
 
 
 def procesar_alternativa(lineas, grupo_destino):
@@ -134,19 +205,39 @@ def procesar_alternativa(lineas, grupo_destino):
 def main():
     if not URL:
         sys.exit("Falta configuracion (LISTA_URL)")
+    if not PLANTILLA_URL:
+        sys.exit("Falta configuracion (PLANTILLA_URL)")
 
     try:
-        lineas = descargar_lineas(URL)
+        lineas = descargar_lineas(URL, "lista principal")
     except requests.RequestException as e:
         # Solo el tipo de error: el mensaje de requests contiene la URL
         sys.exit("Error descargando la lista principal: " + type(e).__name__)
 
-    prioritarios, normales, contador = procesar(lineas)
+    if not any(l.strip().startswith("#EXTINF") for l in lineas):
+        sys.exit("La lista principal no parece una M3U (¿Dropbox devuelve HTML? prueba dl=1)")
+
+    try:
+        lineas_plantilla = descargar_lineas(PLANTILLA_URL, "plantilla")
+    except requests.RequestException as e:
+        sys.exit("Error descargando la plantilla: " + type(e).__name__)
+
+    entradas = leer_plantilla(lineas_plantilla)
+    print("Entradas en la plantilla: " + str(len(entradas)))
+    if not entradas:
+        sys.exit("La plantilla esta vacia o no se pudo interpretar")
+
+    prioritarios, normales, contador, sin_coincidencia = procesar(lineas, entradas)
+
+    if sin_coincidencia:
+        print("AVISO: " + str(len(sin_coincidencia)) + " entradas de la plantilla sin coincidencia:")
+        for n in sin_coincidencia[:30]:
+            print("  - " + n)
 
     alternativos = []
     if URL_ALTERNATIVA:
         try:
-            lineas_alt = descargar_lineas(URL_ALTERNATIVA)
+            lineas_alt = descargar_lineas(URL_ALTERNATIVA, "lista alternativa")
             alternativos, total_alt = procesar_alternativa(lineas_alt, GRUPO_ALTERNATIVA)
             contador[GRUPO_ALTERNATIVA] += total_alt
         except requests.RequestException as e:
