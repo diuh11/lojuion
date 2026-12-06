@@ -7,21 +7,13 @@ on:
 jobs:
   copia:
     runs-on: ubuntu-latest
-    env:
-      TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
-      - name: Diagnostico
-        run: |
-          echo "Longitud del token: ${#TOKEN}"
-          echo "Empieza por: ${TOKEN:0:11}"
-          echo -n "Acceso al repo privado (200 = bien): "
-          curl -s -o /dev/null -w "%{http_code}\n" \
-            -H "Authorization: Bearer $TOKEN" \
-            https://api.github.com/repos/diuh11/lojuion-privado
+          persist-credentials: false
 
       - name: Copiar
+        env:
+          TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
         run: git push --force "https://x-access-token:${TOKEN}@github.com/diuh11/lojuion-privado.git" HEAD:refs/heads/main
