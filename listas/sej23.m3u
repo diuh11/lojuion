@@ -34,6 +34,11 @@ http://mlaliga-hlsfp-movistarplus.emisiondof6.com/index01.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64
 #KODIPROP:inputstream.adaptive.license_key=7869595ac10c4ceb9f01764511a50db1:411a578ee68552bb290dca6ffd92119b
 http://01ligdazn-hlsfp-movistarplus.emisiondof6.com/index01.m3u8
+#EXTINF:-1 tvg-id="DAZN LaLiga" tvg-name="DAZN LaLiga" group-title="00 ⭐ Movistar Fairplay" tvg-logo="https://estatico.emisiondof6.com/recorte/m-DPBLAN/sammos/DAZNLI",DAZN LaLiga opcion 2
+#KODIPROP:inputstream.adaptive.license_type=fairplay
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64
+#KODIPROP:inputstream.adaptive.license_key=7869595ac10c4ceb9f01764511a50db1:411a578ee68552bb290dca6ffd92119b
+http://01ligdazn-hlsfp-movistarplus.emisiondof6.com/index02.m3u8
 #EXTINF:-1 tvg-id="LALIGA TV HYPERMOTION" tvg-name="LALIGA TV HYPERMOTION" group-title="00 ⭐ Movistar Fairplay" tvg-logo="https://estatico.emisiondof6.com/recorte/m-DPBLAN/sammos/MLIGS" catchup-type="default" catchup-source="https://stover-wp0.cdn.telefonica.com/5124/vxfmt=dp/playlist.m3u8?device_profile=HLS_TV_FAIRPLAY&start_time={utc:Y-m-dTH:M:S}Z&end_time={utcend:Y-m-dTH:M:S}Z" catchup-days="62", LALIGA TV HYPERMOTION
 #KODIPROP:inputstream.adaptive.license_type=fairplay
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64
@@ -234,16 +239,34 @@ http://vfpc.gb.vodafone.es/sdash/LIVE$CUP038/2.mpd/Manifest.mpd?start=LIVE&end=E
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=55d6fb98721edb5ba8103a9cf21071d4:4a2158d932e315ffe13f72e44aad457e
 https://live.euskaltel.com/__cl/cg:lv-r4/__c/DAZN_LALIGA1/__op/dash-wv/__f/manifest.mpd
+#EXTINF:-1 tvg-id="DAZN LaLiga" tvg-name="DAZN LaLiga" tvg-shift="+2" group-title="DAZN" ch-number="293" tvg-logo="https://agiletv-images.s3.eu-west-1.amazonaws.com/channelicons/Logo_DAZN_LALIGA.png" catchup-type="default" catchup-source="https://live.euskaltel.com/__cl/cg:lv-r4/__c/DAZN_LALIGA1/__op/default/__f/index.m3u8?startTime=${start}&stopTime=${end}" catchup-days="7",DAZN LaLiga (-2h)
+https://requestrouter3.cdn.agiletv.net/__cl/cg:lv-r4/__c/DAZN_LALIGA1/__op/delay-default/__f/index.m3u8
+#EXTINF:-1 tvg-id="DAZN LaLiga" tvg-name="DAZN LaLiga" tvg-logo="https://agiletv-images.s3.eu-west-1.amazonaws.com/channelicons/Logo_DAZN_LALIGA.png" group-title="DAZN" catchup-type="default" catchup-source="https://requestrouter3.cdn.agiletv.net/__cl/cg:lv-r4/__c/DAZN_LALIGA1/__op/8fe5c65f81d13f7af6496748b5fb148b/__f/index.m3u8?device_profile=DASH_TV_WIDEVINE&start_time={utc:Y-m-dTH:M:S}Z&end_time={utcend:Y-m-dTH:M:S}Z",DAZN LaLiga (iPhone-VLC)
+https://requestrouter3.cdn.agiletv.net/__cl/cg:lv-r4/__c/DAZN_LALIGA1/__op/8fe5c65f81d13f7af6496748b5fb148b/__f/index.m3u8
 #EXTINF:-1 tvg-id="DAZN LaLiga 2" tvg-name="DAZN LaLiga 2" tvg-logo="https://agiletv-images.s3.eu-west-1.amazonaws.com/channelicons/Default_Image_DAZN_LALIGA_2.png" group-title="DAZN" catchup-type="default" catchup-source="https://live.euskaltel.com/__cl/cg:lv-r4/__c/DAZN_LALIGA2/__op/dash-wv/__f/manifest.mpd?device_profile=DASH_TV_WIDEVINE&start_time={utc:Y-m-dTH:M:S}Z&end_time={utcend:Y-m-dTH:M:S}Z",DAZN LaLiga 2
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=cf743dd9b130fb6d54250d5f90b57965:39e0c1f9938a7114a263bb75e715042b
 https://live.euskaltel.com/__cl/cg:lv-r4/__c/DAZN_LALIGA2/__op/dash-wv/__f/manifest.mpd
+#EXTINF:-1 tvg-id="DAZN LaLiga 2" tvg-name="DAZN LaLiga 2" tvg-shift="+2" group-title="DAZN" ch-number="294" tvg-logo="https://agiletv-images.s3.eu-west-1.amazonaws.com/channelicons/Default_Image_DAZN_LALIGA_2.png" catchup-type="default" catchup-source="https://live.euskaltel.com/__cl/cg:lv-r4/__c/DAZN_LALIGA2/__op/default/__f/index.m3u8?startTime=${start}&stopTime=${end}" catchup-days="7",DAZN LaLiga 2 (-2h)
+https://requestrouter3.cdn.agiletv.net/__cl/cg:lv-r4/__c/DAZN_LALIGA2/__op/delay-default/__f/index.m3u8
+#EXTINF:-1 tvg-id="DAZN LaLiga 2" tvg-name="DAZN LaLiga 2" tvg-logo="https://agiletv-images.s3.eu-west-1.amazonaws.com/channelicons/Default_Image_DAZN_LALIGA_2.png" group-title="DAZN" catchup-type="default" catchup-source="https://live.euskaltel.com/__cl/cg:lv-r4/__c/DAZN_LALIGA2/__op/8fe5c65f81d13f7af6496748b5fb148b/__f/index.m3u8?device_profile=DASH_TV_WIDEVINE&start_time={utc:Y-m-dTH:M:S}Z&end_time={utcend:Y-m-dTH:M:S}Z",Dazn Liga 2 (iPhone-VLC)
+https://requestrouter3.cdn.agiletv.net/__cl/cg:lv-r4/__c/DAZN_LALIGA2/__op/8fe5c65f81d13f7af6496748b5fb148b/__f/index.m3u8
+#EXTINF:-1 tvg-id="DAZN F1" tvg-name="DAZN F1" tvg-logo="https://vfes-images.ott.kaltura.com/c3ec389b7e954c1685689c8c9934c58f_568X320.png" group-title="DAZN" group-logo="https://rednew.es/wp-content/uploads/2019/11/historia-de-vodafone-1000x675.jpg" catchup-type="default" catchup-source="http://vfpc.gb.vodafone.es/sdash/LIVE$CUP024/2.mpd/Manifest.mpd?device_profile=DASH_XDSL_SSP_ENC_LIVE&start={utc:Y-m-dTH:M:S}Z&end={utcend:Y-m-dTH:M:S}Z&device=DASH_XDSL_SSP_ENC_LIVE" catchup-days="150",DAZN-F1 Bar
+#KODIPROP:inputstream.adaptive.manifest_type=mpd
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=123f2549e70347ffb84a8f1152663c5a:58db92b0d88695f399c324f4ffbecede
+http://vfpc.gb.vodafone.es/sdash/LIVE$CUP024/2.mpd/Manifest.mpd?start=LIVE&end=END&device=DASH_XDSL_SSP_ENC_LIVE
 #EXTINF:-1 tvg-id="DAZN MotoGP" tvg-name="DAZN MotoGP" tvg-logo="https://vfes-images.ott.kaltura.com/b1952ce066524fc28e3c6e5a3eb63283_568X320.png" group-title="DAZN" group-logo="https://rednew.es/wp-content/uploads/2019/11/historia-de-vodafone-1000x675.jpg" catchup-type="default" catchup-source="http://vfpc.gb.vodafone.es/sdash/LIVE$CUP025/2.mpd/Manifest.mpd?device_profile=DASH_XDSL_SSP_ENC_LIVE&start={utc:Y-m-dTH:M:S}Z&end={utcend:Y-m-dTH:M:S}Z&device=DASH_XDSL_SSP_ENC_LIVE" catchup-days="150",DAZN-MotoGP
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=cd59612844fa44cab2be6255cb2e99fb:76a5d41d082671f4c56f35b0d92ffd9b
 http://vfpc.gb.vodafone.es/sdash/LIVE$CUP025/2.mpd/Manifest.mpd?start=LIVE&end=END&device=DASH_XDSL_SSP_ENC_LIVE
+#EXTINF:-1 tvg-id="DAZN 2" tvg-name="DAZN 2" tvg-logo="https://vfes-images.ott.kaltura.com/d75a93489a744f0fb6518931dbde514c_568X320.png" group-title="DAZN" group-logo="https://rednew.es/wp-content/uploads/2019/11/historia-de-vodafone-1000x675.jpg" catchup-type="default" catchup-source="http://vfpc.gb.vodafone.es/sdash/LIVE$CUP037/2.mpd/Manifest.mpd?device_profile=DASH_XDSL_SSP_ENC_LIVE&start={utc:Y-m-dTH:M:S}Z&end={utcend:Y-m-dTH:M:S}Z&device=DASH_XDSL_SSP_ENC_LIVE" catchup-days="150",DAZN-2 BAR
+#KODIPROP:inputstream.adaptive.manifest_type=mpd
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=c3e4b65383e74e269002142477a6f962:916a78b07081f6bfaa3ac71868271ccf
+http://vfpc.gb.vodafone.es/sdash/LIVE$CUP037/2.mpd/Manifest.mpd?start=LIVE&end=END&device=DASH_XDSL_SSP_ENC_LIVE
 #EXTINF:-1 tvg-id="DE | DAZN FAST" tvg-name="DAZN Fast" tvg-logo="https://image.discovery.indazn.com/ca/v2/ca/image?id=1453384261487_image-header_pDach_1690558366000&quality=70" group-title="DAZN",DAZN Fast
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
@@ -311,6 +334,48 @@ https://dct-ac-live.cdn.indazn.com/hls/dazn-linear-217/stream.m3u8?p=tv
 #KODIPROP:inputstream.adaptive.license_type=fairplay
 #KODIPROP:inputstream.adaptive.license_key=8ab47741930c476780515f9a00decb0a:7ab4b9ae5a48aa526e511a913b832769
 https://dcj-ak-livedazn.akamaized.net/hls/dazn-linear-542/stream.m3u8?p=tv
+#EXTINF:-1 tvg-logo="https://image.discovery.indazn.com/eu/v3/eu/none/g4xuuh9i2y2b13yamobxm8men_image-header_pEs_1723035920000/fill/none/top/none/85/334/187/webp/image" group-title="DAZN HLS",DAZN 1 DE
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+#EXTVLCOPT:http-user-agent=AppleCoreMedia
+#KODIPROP:inputstream.adaptive.license_type=fairplay
+#KODIPROP:inputstream.adaptive.license_key=724c0979827650658dcd06df41f9c18d:e95737ed07c9e6428bb33b85986fef27
+https://dct-ac-live.cdn.indazn.com/hls/dazn-linear-202/stream.m3u8?p=tv
+#EXTINF:-1 tvg-logo="https://image.discovery.indazn.com/eu/v3/eu/none/7kz6de1zs0wq13yx0rdsszp4t_image-header_pEs_1723118632000/fill/none/top/none/85/334/187/webp/image" group-title="DAZN HLS",DAZN 2 DE
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+#EXTVLCOPT:http-user-agent=AppleCoreMedia
+#KODIPROP:inputstream.adaptive.license_type=fairplay
+#KODIPROP:inputstream.adaptive.license_key=1739545b9be8552db3a42b0482d60482:9c63cdd24f1f8c420d0ac89a04a4524c
+https://dct-ac-live.cdn.indazn.com/hls/dazn-linear-203/stream.m3u8?p=tv
+#EXTINF:-1 tvg-logo="https://image.discovery.indazn.com/eu/v3/eu/none/15j00hgsf1ioo17d1fl8wc69jb_image-header_pRow_1730196750000/fill/none/top/none/85/334/187/webp/image" group-title="DAZN HLS",DAZN 1 PT
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+#EXTVLCOPT:http-user-agent=AppleCoreMedia
+#KODIPROP:inputstream.adaptive.license_type=fairplay
+#KODIPROP:inputstream.adaptive.license_key=1da827896a8757a8b30b23f452b65b75:c676fa78dc5151b8a136f991409ca755
+https://dct-ac-live.cdn.indazn.com/hls/dazn-linear-234/stream.m3u8?p=tv
+#EXTINF:-1 tvg-logo="https://image.discovery.indazn.com/eu/v3/eu/none/yhoot1zy31gt13i1wkgl4cvxw_image-header_pRow_1730196778000/fill/none/top/none/85/334/187/webp/image" group-title="DAZN HLS",DAZN 2 PT
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+#EXTVLCOPT:http-user-agent=AppleCoreMedia
+#KODIPROP:inputstream.adaptive.license_type=fairplay
+#KODIPROP:inputstream.adaptive.license_key=a193794bf1395e04a64f0cdcb48c0bd6:b1d3a81d3c8003a43cc97b9876654f09
+https://dct-ac-live.cdn.indazn.com/hls/dazn-linear-235/stream.m3u8?p=tv
+#EXTINF:-1 tvg-logo="https://image.discovery.indazn.com/eu/v3/eu/none/mbe2u8k3c1yl1atl7p40rb76l_image-header_pRow_1730196810000/fill/none/top/none/85/334/187/webp/image" group-title="DAZN HLS",DAZN 3 PT
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+#EXTVLCOPT:http-user-agent=AppleCoreMedia
+#KODIPROP:inputstream.adaptive.license_type=fairplay
+#KODIPROP:inputstream.adaptive.license_key=3fca0ad3536d5480bc4c4d2f8fb3f96f:8d55aea55cdbd8e9dcedbbfd235f613e
+https://dct-ac-live.cdn.indazn.com/hls/dazn-linear-236/stream.m3u8?p=tv
+#EXTINF:-1 tvg-logo="https://image.discovery.indazn.com/eu/v3/eu/none/4wp5kczgbvi71dbl6rfj1pmyh_image-header_pRow_1730196843000/fill/none/top/none/85/334/187/webp/image" group-title="DAZN HLS",DAZN 4 PT
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+#EXTVLCOPT:http-user-agent=AppleCoreMedia
+#KODIPROP:inputstream.adaptive.license_type=fairplay
+#KODIPROP:inputstream.adaptive.license_key=58d6fc271b9a5907a7fc45a8f5d7cfb5:e1ac6cf2c20cf7119233447e21de3da1
+https://dct-ac-live.cdn.indazn.com/hls/dazn-linear-237/stream.m3u8?p=tv
+#EXTINF:-1 tvg-logo="https://image.discovery.indazn.com/eu/v3/eu/none/1anwtxog0d0h51nubkd9lacqnu_image-header_pRow_1730196870000/fill/none/top/none/85/334/187/webp/image" group-title="DAZN HLS",DAZN 5 PT
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+#EXTVLCOPT:http-user-agent=AppleCoreMedia
+#KODIPROP:inputstream.adaptive.license_type=fairplay
+#KODIPROP:inputstream.adaptive.license_key=8d77a85547f159f184fb4ec5005100b8:dcfdfbbc28e8d175103a2cab65365538
+https://dct-ac-live.cdn.indazn.com/hls/dazn-linear-238/stream.m3u8?p=tv
 #EXTINF:-1 tvg-id="Movistar Plus" tvg-name="Movistar Plus" tvg-logo="https://estatico.emisiondof6.com/recorte/m-DP/wpmos/MPLUS" group-title="Movistar Esencial" catchup-type="default" catchup-source="https://cutvhcsmno-wp0.cdn.telefonica.com/5240/vxfmt=dp/Manifest.mpd?device_profile=DASH_TV_WIDEVINE&start_time={utc:Y-m-dTH:M:S}Z&end_time={utcend:Y-m-dTH:M:S}Z|x-tcdn-token=eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImI1OGNhNGM0NGFiOTQ0Y2FiY2U4N2FjNGJmZmI4MDNkIn0.eyJpYXQiOjE3OTc1ODg3NjIsInN1YiI6ImtzWFc3azVFU0xCVDdmSzVpb0NQdXc9PSIsImlkcCI6Im1vdmlzdGFyKyIsImF1dGhfdGltZSI6MTc5NzU4ODc2MiwibmJmIjoxNzk3NTg4NzYyLCJleHAiOjE3OTc2MzE5NjIsImlzcyI6Imh0dHBzOi8vc290ZXItcGYuc3ZlLnZpZGVvLnRlbGVmb25pY2FzZXJ2aWNlcy5jb20vc2VydmljZS90Y2RuaWRzZXJ2ZXIiLCJzY29wZSI6ImNkbiIsImF1ZCI6InRjZG4iLCJjbGllbnRfaWQiOiJtb3Zpc3RhcnBsdXMiLCJqdGkiOiJGNzM2RkM1QkI1NDYxNzJFODFDQjk2OEM1OUM5NUNGMyIsInVpZCI6ImVsbVJHRDJOMjY2VE9LZi9WOTVlOW5kMXJUT2Uyc1NvbSthNTRkcE1BZkk9IiwiYWNjIjoiWWkzVUZqcVVsak1CeHdoQ2lId3JsY1VXelEwaERJbksxcFc2eG9FbEVsdz0iLCJzIjoiMTQwIiwiY2hwIjpmYWxzZX0.dIZ1mfXHfQLfHi4hTZf5qG6Cnp2IsyDNLvsSj75SZIQIsKTe78WlAKnMgyHNo6uMQ_kUg0OmGvRJZEFvMldyiw" catchup-days="62",Movistar Plus+.
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
@@ -335,6 +400,25 @@ https://m2vamo-dash-movistarplus.emisiondof6.com/manifest.mpd|x-tcdn-token=eyJhb
 #KODIPROP:inputstream.adaptive.license_key=3429df35566d4b7c8c166e288d8a5223:99c3cb0bf50f758c2c29bf71b75cac3f, 9613ff95bdc54a22a6913e85b90a3226":"29b19dc55948c7efac5e86562a762017
 #EXTHTTP:{"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"}
 https://m3vamo-dash-movistarplus.emisiondof6.com/manifest.mpd|x-tcdn-token=eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImI1OGNhNGM0NGFiOTQ0Y2FiY2U4N2FjNGJmZmI4MDNkIn0.eyJpYXQiOjE3OTc1ODg3NjIsInN1YiI6ImtzWFc3azVFU0xCVDdmSzVpb0NQdXc9PSIsImlkcCI6Im1vdmlzdGFyKyIsImF1dGhfdGltZSI6MTc5NzU4ODc2MiwibmJmIjoxNzk3NTg4NzYyLCJleHAiOjE3OTc2MzE5NjIsImlzcyI6Imh0dHBzOi8vc290ZXItcGYuc3ZlLnZpZGVvLnRlbGVmb25pY2FzZXJ2aWNlcy5jb20vc2VydmljZS90Y2RuaWRzZXJ2ZXIiLCJzY29wZSI6ImNkbiIsImF1ZCI6InRjZG4iLCJjbGllbnRfaWQiOiJtb3Zpc3RhcnBsdXMiLCJqdGkiOiJGNzM2RkM1QkI1NDYxNzJFODFDQjk2OEM1OUM5NUNGMyIsInVpZCI6ImVsbVJHRDJOMjY2VE9LZi9WOTVlOW5kMXJUT2Uyc1NvbSthNTRkcE1BZkk9IiwiYWNjIjoiWWkzVUZqcVVsak1CeHdoQ2lId3JsY1VXelEwaERJbksxcFc2eG9FbEVsdz0iLCJzIjoiMTQwIiwiY2hwIjpmYWxzZX0.dIZ1mfXHfQLfHi4hTZf5qG6Cnp2IsyDNLvsSj75SZIQIsKTe78WlAKnMgyHNo6uMQ_kUg0OmGvRJZEFvMldyiw
+#EXTINF:-1 tvg-id="Dazn Liga" tvg-name="Dazn Liga" tvg-logo="https://estatico.emisiondof6.com/recorte/m-DP/wpmos/DAZNLI" group-title="Movistar Esencial" catchup-source="https://cutv-wp0.cdn.telefonica.com/5119/vxfmt=dp/Manifest.mpd?device_profile=DASH_TV_WIDEVINE&start_time={utc:Y-m-dTH:M:S}Z&end_time={utcend:Y-m-dTH:M:S}Z|x-tcdn-token=eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImI1OGNhNGM0NGFiOTQ0Y2FiY2U4N2FjNGJmZmI4MDNkIn0.eyJpYXQiOjE3OTc1ODg3NjIsInN1YiI6ImtzWFc3azVFU0xCVDdmSzVpb0NQdXc9PSIsImlkcCI6Im1vdmlzdGFyKyIsImF1dGhfdGltZSI6MTc5NzU4ODc2MiwibmJmIjoxNzk3NTg4NzYyLCJleHAiOjE3OTc2MzE5NjIsImlzcyI6Imh0dHBzOi8vc290ZXItcGYuc3ZlLnZpZGVvLnRlbGVmb25pY2FzZXJ2aWNlcy5jb20vc2VydmljZS90Y2RuaWRzZXJ2ZXIiLCJzY29wZSI6ImNkbiIsImF1ZCI6InRjZG4iLCJjbGllbnRfaWQiOiJtb3Zpc3RhcnBsdXMiLCJqdGkiOiJGNzM2RkM1QkI1NDYxNzJFODFDQjk2OEM1OUM5NUNGMyIsInVpZCI6ImVsbVJHRDJOMjY2VE9LZi9WOTVlOW5kMXJUT2Uyc1NvbSthNTRkcE1BZkk9IiwiYWNjIjoiWWkzVUZqcVVsak1CeHdoQ2lId3JsY1VXelEwaERJbksxcFc2eG9FbEVsdz0iLCJzIjoiMTQwIiwiY2hwIjpmYWxzZX0.dIZ1mfXHfQLfHi4hTZf5qG6Cnp2IsyDNLvsSj75SZIQIsKTe78WlAKnMgyHNo6uMQ_kUg0OmGvRJZEFvMldyiw" catchup-days="62",Dazn Liga.
+#KODIPROP:inputstream.adaptive.manifest_type=mpd
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=d026b5b9a57f46ec8d080f792ecbc1c0:dc02a224dce8b8e7a2aa25b2793079c0, fbdbae53354a43918bdd15523272b9f4:490b90b11282aa1f73c2ceed7558759a,a55325eb5c18439ba55a2dc999853da8:47ece1f49eb66d17a7e82a9e68461ae8
+#EXTHTTP:{"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"}
+https://01ligdazn-dash-movistarplus.emisiondof6.com/manifest.mpd|x-tcdn-token=eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImI1OGNhNGM0NGFiOTQ0Y2FiY2U4N2FjNGJmZmI4MDNkIn0.eyJpYXQiOjE3OTc1ODg3NjIsInN1YiI6ImtzWFc3azVFU0xCVDdmSzVpb0NQdXc9PSIsImlkcCI6Im1vdmlzdGFyKyIsImF1dGhfdGltZSI6MTc5NzU4ODc2MiwibmJmIjoxNzk3NTg4NzYyLCJleHAiOjE3OTc2MzE5NjIsImlzcyI6Imh0dHBzOi8vc290ZXItcGYuc3ZlLnZpZGVvLnRlbGVmb25pY2FzZXJ2aWNlcy5jb20vc2VydmljZS90Y2RuaWRzZXJ2ZXIiLCJzY29wZSI6ImNkbiIsImF1ZCI6InRjZG4iLCJjbGllbnRfaWQiOiJtb3Zpc3RhcnBsdXMiLCJqdGkiOiJGNzM2RkM1QkI1NDYxNzJFODFDQjk2OEM1OUM5NUNGMyIsInVpZCI6ImVsbVJHRDJOMjY2VE9LZi9WOTVlOW5kMXJUT2Uyc1NvbSthNTRkcE1BZkk9IiwiYWNjIjoiWWkzVUZqcVVsak1CeHdoQ2lId3JsY1VXelEwaERJbksxcFc2eG9FbEVsdz0iLCJzIjoiMTQwIiwiY2hwIjpmYWxzZX0.dIZ1mfXHfQLfHi4hTZf5qG6Cnp2IsyDNLvsSj75SZIQIsKTe78WlAKnMgyHNo6uMQ_kUg0OmGvRJZEFvMldyiw
+#EXTINF:-1 tvg-id="Dazn LaLiga" tvg-name="Dazn Liga" tvg-logo="https://estatico.emisiondof6.com/recorte/m-DP/wpmos/DAZNLI" group-title="Movistar Esencial" catchup-type="default" catchup-source="https://cutv-wp0.cdn.telefonica.com/5119/vxfmt=dp/Manifest.mpd?device_profile=DASH_TV_WIDEVINE&start_time={utc:Y-m-dTH:M:S}Z&end_time={utcend:Y-m-dTH:M:S}Z|x-tcdn-token=eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImI1OGNhNGM0NGFiOTQ0Y2FiY2U4N2FjNGJmZmI4MDNkIn0.eyJpYXQiOjE3OTc1ODg3NjIsInN1YiI6ImtzWFc3azVFU0xCVDdmSzVpb0NQdXc9PSIsImlkcCI6Im1vdmlzdGFyKyIsImF1dGhfdGltZSI6MTc5NzU4ODc2MiwibmJmIjoxNzk3NTg4NzYyLCJleHAiOjE3OTc2MzE5NjIsImlzcyI6Imh0dHBzOi8vc290ZXItcGYuc3ZlLnZpZGVvLnRlbGVmb25pY2FzZXJ2aWNlcy5jb20vc2VydmljZS90Y2RuaWRzZXJ2ZXIiLCJzY29wZSI6ImNkbiIsImF1ZCI6InRjZG4iLCJjbGllbnRfaWQiOiJtb3Zpc3RhcnBsdXMiLCJqdGkiOiJGNzM2RkM1QkI1NDYxNzJFODFDQjk2OEM1OUM5NUNGMyIsInVpZCI6ImVsbVJHRDJOMjY2VE9LZi9WOTVlOW5kMXJUT2Uyc1NvbSthNTRkcE1BZkk9IiwiYWNjIjoiWWkzVUZqcVVsak1CeHdoQ2lId3JsY1VXelEwaERJbksxcFc2eG9FbEVsdz0iLCJzIjoiMTQwIiwiY2hwIjpmYWxzZX0.dIZ1mfXHfQLfHi4hTZf5qG6Cnp2IsyDNLvsSj75SZIQIsKTe78WlAKnMgyHNo6uMQ_kUg0OmGvRJZEFvMldyiw" catchup-days="7",Dazn LaLiga1 HD
+#KODIPROP:inputstream.adaptive.manifest_type=mpd
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=d026b5b9a57f46ec8d080f792ecbc1c0:dc02a224dce8b8e7a2aa25b2793079c0,e3fb740ab2ec4cd59fb045b4d38f6644:48273a4ab0e942dcde521971c2ea8f14,cf7eb38623b346a4ba2c396c58a6b6fe:96f1310faeb5eea49eb841993c86aab6
+#EXTHTTP:{"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"}
+https://stover-wp0.cdn.telefonica.com/5119/vxfmt=dp/Manifest.mpd?device_profile=DASH_TV_WIDEVINE|x-tcdn-token=eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImI1OGNhNGM0NGFiOTQ0Y2FiY2U4N2FjNGJmZmI4MDNkIn0.eyJpYXQiOjE3OTc1ODg3NjIsInN1YiI6ImtzWFc3azVFU0xCVDdmSzVpb0NQdXc9PSIsImlkcCI6Im1vdmlzdGFyKyIsImF1dGhfdGltZSI6MTc5NzU4ODc2MiwibmJmIjoxNzk3NTg4NzYyLCJleHAiOjE3OTc2MzE5NjIsImlzcyI6Imh0dHBzOi8vc290ZXItcGYuc3ZlLnZpZGVvLnRlbGVmb25pY2FzZXJ2aWNlcy5jb20vc2VydmljZS90Y2RuaWRzZXJ2ZXIiLCJzY29wZSI6ImNkbiIsImF1ZCI6InRjZG4iLCJjbGllbnRfaWQiOiJtb3Zpc3RhcnBsdXMiLCJqdGkiOiJGNzM2RkM1QkI1NDYxNzJFODFDQjk2OEM1OUM5NUNGMyIsInVpZCI6ImVsbVJHRDJOMjY2VE9LZi9WOTVlOW5kMXJUT2Uyc1NvbSthNTRkcE1BZkk9IiwiYWNjIjoiWWkzVUZqcVVsak1CeHdoQ2lId3JsY1VXelEwaERJbksxcFc2eG9FbEVsdz0iLCJzIjoiMTQwIiwiY2hwIjpmYWxzZX0.dIZ1mfXHfQLfHi4hTZf5qG6Cnp2IsyDNLvsSj75SZIQIsKTe78WlAKnMgyHNo6uMQ_kUg0OmGvRJZEFvMldyiw
+https://stoverhcsmno-wp0.cdn.telefonica.com/5119/vxfmt=dp/playlist.m3u8?device_profile=HLS_TV_FAIRPLAY
+#EXTINF:-1 tvg-id="Dazn LaLiga 2" tvg-name="Dazn LaLiga 2" tvg-logo="https://estatico.emisiondof6.com/recorte/m-DP/wpmos/DAZNL2" group-title="Movistar Esencial" catchup-type="default" catchup-source="https://cutv-wp0.cdn.telefonica.com/5120/vxfmt=dp/Manifest.mpd?device_profile=DASH_TV_WIDEVINE&start_time={utc:Y-m-dTH:M:S}Z&end_time={utcend:Y-m-dTH:M:S}Z|x-tcdn-token=eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImI1OGNhNGM0NGFiOTQ0Y2FiY2U4N2FjNGJmZmI4MDNkIn0.eyJpYXQiOjE3OTc1ODg3NjIsInN1YiI6ImtzWFc3azVFU0xCVDdmSzVpb0NQdXc9PSIsImlkcCI6Im1vdmlzdGFyKyIsImF1dGhfdGltZSI6MTc5NzU4ODc2MiwibmJmIjoxNzk3NTg4NzYyLCJleHAiOjE3OTc2MzE5NjIsImlzcyI6Imh0dHBzOi8vc290ZXItcGYuc3ZlLnZpZGVvLnRlbGVmb25pY2FzZXJ2aWNlcy5jb20vc2VydmljZS90Y2RuaWRzZXJ2ZXIiLCJzY29wZSI6ImNkbiIsImF1ZCI6InRjZG4iLCJjbGllbnRfaWQiOiJtb3Zpc3RhcnBsdXMiLCJqdGkiOiJGNzM2RkM1QkI1NDYxNzJFODFDQjk2OEM1OUM5NUNGMyIsInVpZCI6ImVsbVJHRDJOMjY2VE9LZi9WOTVlOW5kMXJUT2Uyc1NvbSthNTRkcE1BZkk9IiwiYWNjIjoiWWkzVUZqcVVsak1CeHdoQ2lId3JsY1VXelEwaERJbksxcFc2eG9FbEVsdz0iLCJzIjoiMTQwIiwiY2hwIjpmYWxzZX0.dIZ1mfXHfQLfHi4hTZf5qG6Cnp2IsyDNLvsSj75SZIQIsKTe78WlAKnMgyHNo6uMQ_kUg0OmGvRJZEFvMldyiw" catchup-days="62",Dazn Mundial 2.
+#KODIPROP:inputstream.adaptive.manifest_type=mpd
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key={"5c2338f9f7224f659b6650930c966888": "aefa97690fdea5e660ffc93e8a9e08c2", "5b972fa88d0a468baea398dbbc505c46": "e61ae4674634e6337319ea0b84a394ac", "520694a52df3478fa4b2a4296bba3534": "2efa17ae63ef83cc021bcea4f52991be"}
+#EXTHTTP:{"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"}
+https://02ligdazn-dash-movistarplus.emisiondof6.com/manifest.mpd|x-tcdn-token=eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImI1OGNhNGM0NGFiOTQ0Y2FiY2U4N2FjNGJmZmI4MDNkIn0.eyJpYXQiOjE3OTc1ODg3NjIsInN1YiI6ImtzWFc3azVFU0xCVDdmSzVpb0NQdXc9PSIsImlkcCI6Im1vdmlzdGFyKyIsImF1dGhfdGltZSI6MTc5NzU4ODc2MiwibmJmIjoxNzk3NTg4NzYyLCJleHAiOjE3OTc2MzE5NjIsImlzcyI6Imh0dHBzOi8vc290ZXItcGYuc3ZlLnZpZGVvLnRlbGVmb25pY2FzZXJ2aWNlcy5jb20vc2VydmljZS90Y2RuaWRzZXJ2ZXIiLCJzY29wZSI6ImNkbiIsImF1ZCI6InRjZG4iLCJjbGllbnRfaWQiOiJtb3Zpc3RhcnBsdXMiLCJqdGkiOiJGNzM2RkM1QkI1NDYxNzJFODFDQjk2OEM1OUM5NUNGMyIsInVpZCI6ImVsbVJHRDJOMjY2VE9LZi9WOTVlOW5kMXJUT2Uyc1NvbSthNTRkcE1BZkk9IiwiYWNjIjoiWWkzVUZqcVVsak1CeHdoQ2lId3JsY1VXelEwaERJbksxcFc2eG9FbEVsdz0iLCJzIjoiMTQwIiwiY2hwIjpmYWxzZX0.dIZ1mfXHfQLfHi4hTZf5qG6Cnp2IsyDNLvsSj75SZIQIsKTe78WlAKnMgyHNo6uMQ_kUg0OmGvRJZEFvMldyiw
 #EXTINF:-1 tvg-id="LaLiga TV Hypermotion" tvg-name="LaLiga TV Hypermotion" tvg-logo="https://estatico.emisiondof6.com/recorte/m-DP/wpmos/MLIGS" group-title="Movistar Esencial" catchup-source="https://cutv-wp24.cdn.telefonica.com/5124/vxfmt=dp/Manifest.mpd?device_profile=DASH_TV_WIDEVINE&start_time={utc:Y-m-dTH:M:S}Z&end_time={utcend:Y-m-dTH:M:S}Z|x-tcdn-token=eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImI1OGNhNGM0NGFiOTQ0Y2FiY2U4N2FjNGJmZmI4MDNkIn0.eyJpYXQiOjE3OTc1ODg3NjIsInN1YiI6ImtzWFc3azVFU0xCVDdmSzVpb0NQdXc9PSIsImlkcCI6Im1vdmlzdGFyKyIsImF1dGhfdGltZSI6MTc5NzU4ODc2MiwibmJmIjoxNzk3NTg4NzYyLCJleHAiOjE3OTc2MzE5NjIsImlzcyI6Imh0dHBzOi8vc290ZXItcGYuc3ZlLnZpZGVvLnRlbGVmb25pY2FzZXJ2aWNlcy5jb20vc2VydmljZS90Y2RuaWRzZXJ2ZXIiLCJzY29wZSI6ImNkbiIsImF1ZCI6InRjZG4iLCJjbGllbnRfaWQiOiJtb3Zpc3RhcnBsdXMiLCJqdGkiOiJGNzM2RkM1QkI1NDYxNzJFODFDQjk2OEM1OUM5NUNGMyIsInVpZCI6ImVsbVJHRDJOMjY2VE9LZi9WOTVlOW5kMXJUT2Uyc1NvbSthNTRkcE1BZkk9IiwiYWNjIjoiWWkzVUZqcVVsak1CeHdoQ2lId3JsY1VXelEwaERJbksxcFc2eG9FbEVsdz0iLCJzIjoiMTQwIiwiY2hwIjpmYWxzZX0.dIZ1mfXHfQLfHi4hTZf5qG6Cnp2IsyDNLvsSj75SZIQIsKTe78WlAKnMgyHNo6uMQ_kUg0OmGvRJZEFvMldyiw" catchup-days="62",LaLiga TV Hypermotion.
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
