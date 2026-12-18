@@ -88,6 +88,10 @@ CANALES_DEPORTES = [
     "Eurosport 2",
 ]
 
+# Ademas, entra cualquier canal de las 4 categorias cuyo nombre contenga
+# alguna de estas palabras, aunque no este en la lista de arriba
+PALABRAS_PERMITIDAS = ["dazn"]
+
 
 # ---------- utilidades ----------
 
@@ -103,6 +107,12 @@ def normalizar_canal(nombre):
 
 
 NOMBRES_PERMITIDOS = {normalizar_canal(n) for n in CANALES_DEPORTES}
+CLAVES_PERMITIDAS = [normalizar_canal(p) for p in PALABRAS_PERMITIDAS]
+
+
+def canal_permitido(nombre):
+    n = normalizar_canal(nombre)
+    return n in NOMBRES_PERMITIDOS or any(c in n for c in CLAVES_PERMITIDAS)
 
 
 def atributo(extinf, nombre):
@@ -190,7 +200,7 @@ def procesar(lineas):
             continue
 
         nombre = nombre_canal(extinf)
-        if normalizar_canal(nombre) not in NOMBRES_PERMITIDOS:
+        if not canal_permitido(nombre):
             descartados.append(grupo + " / " + nombre)
             continue
 
