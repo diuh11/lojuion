@@ -17,7 +17,7 @@ GRUPO_ALTERNATIVA = "Movistar Alternativa"
 # Solo se cogen canales de estas 4 categorias (sin distinguir mayusculas)
 CATEGORIAS = {
     "movistar fairplay",
-    "movistar playready",
+    "movistar esencial",
     "dazn",
     "dazn hls",
 }
